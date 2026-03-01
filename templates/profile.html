@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="page-header">
+        <h1>My Profile</h1>
+        <p>Manage your account and track your environmental impact.</p>
+    </div>
+
+    <div class="container" style="max-width: 900px; margin: 0 auto;">
+        
+        <div class="recycling-section" style="background: var(--card-bg); padding: 2rem; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 2rem;">
+            <h2 style="color: var(--accent-primary); margin-bottom: 1.5rem;">Account Details</h2>
+            <p><strong>Name:</strong> <span style="color: #fff;">{{ current_user.username }}</span></p>
+            <p><strong>Email:</strong> <span style="color: #fff;">{{ current_user.email }}</span></p>
+            <p><strong>Role:</strong> <span style="color: #fff; text-transform: capitalize;">{{ current_user.role.replace('_', ' ') }}</span></p>
+        </div>
+
+        <div class="recycling-section">
+            <h2 style="color: var(--accent-primary); margin-bottom: 1.5rem;">Donation Ledger</h2>
+            
+            {% if donations %}
+                <ul class="donation-list">
+                    {% for donation in donations %}
+                    <li class="donation-item">
+                        <div class="donation-image">
+                            <img src="https://placehold.co/120x120/1a1a1a/00e0c6?text=Scanned+Item" alt="Item Image">
+                        </div>
+                        
+                        <div class="donation-info">
+                            <p><strong>Manifest ID:</strong> <span style="color: #fff;">{{ donation.id[:8] | upper }}</span></p>
+                            <p><strong>Date Logged:</strong> <span style="color: #fff;">{{ donation.created_at[:10] }}</span></p>
+                            <p><strong>Destination:</strong> <span style="color: #fff;">{{ centers_dict.get(donation.center_id, 'Unknown Center') }}</span></p>
+                            <p><strong>Status:</strong> <span style="color: #fff;">{{ donation.status }}</span></p>
+                            
+                            {% if donation.final_verified_category in ['Wearable-Direct', 'Resale'] %}
+                                {% set grade_class = 'grade-A' %}
+                            {% elif donation.final_verified_category in ['Pending AI', 'Pending Drop-off', 'Fiber Recycling'] %}
+                                {% set grade_class = 'grade-N/A' %}
+                            {% else %}
+                                {% set grade_class = 'grade-C' %}
+                            {% endif %}
+                            
+                            <span class="donation-grade {{ grade_class }}">{{ donation.final_verified_category }}</span>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <div style="background: var(--card-bg); padding: 3rem; text-align: center; border-radius: 8px; border: 1px dashed var(--border-color);">
+                    <h3 style="color: var(--text-secondary); margin-bottom: 1rem;">No donations found.</h3>
+                    <p style="margin-bottom: 2rem;">You haven't logged any items in the secure ledger yet.</p>
+                    <a href="{{ url_for('main.donate') }}" class="cta-button-outline">Log First Donation</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

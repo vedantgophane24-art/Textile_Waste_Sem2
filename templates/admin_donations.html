@@ -1,0 +1,64 @@
+{% extends "base_admin.html" %}
+
+{% block content %}
+    <div class="page-header" style="border-bottom-color: #ffb400;">
+        <h1 style="color: #ffb400;">Processing Ledger</h1>
+        <p>Update incoming manifests, assign destinations, and log facility remarks.</p>
+    </div>
+
+    <div class="container" style="max-width: 1100px; margin: 0 auto;">
+        {% if queue %}
+            <div class="recycling-card-grid" style="grid-template-columns: 1fr;">
+                {% for item in queue %}
+                <div class="recycling-card" style="border-left: 4px solid {% if item.status == 'Dispatched' %}#28a745{% else %}#ffb400{% endif %}; display: flex; gap: 2rem; align-items: flex-start; flex-wrap: wrap; margin-bottom: 1.5rem;">
+                    
+                    <div style="flex: 1; min-width: 250px;">
+                        <h3 style="margin-top: 0;">Manifest: <span style="font-family: monospace; color: var(--text-secondary);">{{ item.id[:8] | upper }}</span></h3>
+                        <p style="margin-bottom: 0.5rem;"><strong>Status:</strong> 
+                            <span style="color: {% if item.status == 'Dispatched' %}#28a745{% else %}#ffb400{% endif %}; font-weight: bold;">{{ item.status }}</span>
+                        </p>
+                        <p style="margin-bottom: 0.5rem;"><strong>Donor:</strong> <span style="color: #fff;">{{ item.users.username }}</span></p>
+                        <p style="margin-bottom: 0.5rem;"><strong>Weight:</strong> <span style="color: #fff;">{{ item.estimated_weight_kg }} kg</span></p>
+                        <p style="margin-bottom: 0.5rem;"><strong>AI Verdict:</strong> <span class="donation-grade grade-A" style="margin-top: 5px;">{{ item.final_verified_category }}</span></p>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 10px;">Logged: {{ item.created_at[:10] }}</p>
+                    </div>
+
+                    <div style="flex: 2; min-width: 300px; background: var(--dark-bg); padding: 1.5rem; border-radius: 8px;">
+                        <form action="{{ url_for('main.admin_donations') }}" method="post">
+                            {{ form.hidden_tag() }}
+                            <input type="hidden" name="donation_id" value="{{ item.id }}">
+                            
+                            <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                                <div style="flex: 1;">
+                                    <label style="font-size: 0.9rem; color: var(--text-secondary);">Current Status</label>
+                                    <select name="status" class="form-control" style="padding: 0.5rem;">
+                                        <option value="Received" {% if item.status == 'Received' %}selected{% endif %}>Received</option>
+                                        <option value="Processing" {% if item.status == 'Processing' %}selected{% endif %}>Processing</option>
+                                        <option value="Dispatched" {% if item.status == 'Dispatched' %}selected{% endif %}>Dispatched / Completed</option>
+                                    </select>
+                                </div>
+                                <div style="flex: 1;">
+                                    <label style="font-size: 0.9rem; color: var(--text-secondary);">Sent To / Final Dest.</label>
+                                    {{ form.final_destination(class="form-control", style="padding: 0.5rem;", value=item.final_destination or '') }}
+                                </div>
+                            </div>
+                            
+                            <div style="margin-bottom: 1rem;">
+                                <label style="font-size: 0.9rem; color: var(--text-secondary);">Facility Remarks (Action Taken)</label>
+                                {{ form.remarks(class="form-control", rows=2, style="padding: 0.5rem;", placeholder="e.g., Cleaned and shipped to Goonj via logistics partner.") }}
+                            </div>
+                            
+                            <button type="submit" class="cta-button" style="width: 100%; font-size: 0.9rem; background-color: #ffb400; color: #121212;">UPDATE MANIFEST</button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div style="text-align: center; padding: 4rem; background: var(--card-bg); border-radius: 8px;">
+                <h3 style="color: var(--text-secondary);">Queue Empty</h3>
+                <p>No donations have been routed to this facility yet.</p>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

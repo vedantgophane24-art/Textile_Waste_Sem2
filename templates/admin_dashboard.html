@@ -1,0 +1,45 @@
+{% extends "base_admin.html" %}
+
+{% block content %}
+    <div class="page-header" style="border-bottom-color: #ffb400;">
+        <h1 style="color: #ffb400;">Facility Overview</h1>
+        <p>Live metrics and daily agenda for your collection center.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+        <div class="recycling-card" style="border-top: 4px solid var(--accent-primary); text-align: center;">
+            <h3 style="color: var(--text-secondary); font-size: 1rem; text-transform: uppercase;">Total Processed</h3>
+            <div style="font-size: 3rem; font-weight: 700; color: #fff;">{{ total_kg_processed }} <span style="font-size: 1rem; color: var(--accent-primary);">kg</span></div>
+            <p style="font-size: 0.85rem;">Sent to NGOs/Recyclers</p>
+        </div>
+        
+        <div class="recycling-card" style="border-top: 4px solid #ffb400; text-align: center;">
+            <h3 style="color: var(--text-secondary); font-size: 1rem; text-transform: uppercase;">Awaiting Processing</h3>
+            <div style="font-size: 3rem; font-weight: 700; color: #fff;">{{ total_kg_pending }} <span style="font-size: 1rem; color: #ffb400;">kg</span></div>
+            <p style="font-size: 0.85rem;">Currently in facility</p>
+        </div>
+
+        <div class="recycling-card" style="border-top: 4px solid #ff5b5b; text-align: center;">
+            <h3 style="color: var(--text-secondary); font-size: 1rem; text-transform: uppercase;">Pending Shipments</h3>
+            <div style="font-size: 3rem; font-weight: 700; color: #fff;">{{ pending_count }}</div>
+            <p style="font-size: 0.85rem;">Manifests to update</p>
+        </div>
+    </div>
+
+    <div class="recycling-section">
+        <h2 style="color: #ffb400; margin-bottom: 1.5rem;">Auto-Generated Daily Agenda</h2>
+        <ul class="recycling-steps" style="background: var(--card-bg); padding: 2rem 2rem 2rem 4rem; border-radius: 8px; border: 1px solid var(--border-color);">
+            {% if pending_count > 0 %}
+                <li>
+                    <h4 style="color: #fff;">Logistics Sorting</h4>
+                    <p>You have <strong>{{ pending_count }}</strong> incoming donations that need to be manually inspected, sorted into their AI-assigned bins, and updated in the ledger.</p>
+                    <a href="{{ url_for('main.admin_donations') }}" class="cta-button-outline" style="border-color: #ffb400; color: #ffb400; margin-top: 10px;">Go to Ledger</a>
+                </li>
+            {% endif %}
+            <li>
+                <h4 style="color: #fff;">Monthly Report Export</h4>
+                <p>Ensure all items received in the last 30 days are marked as "Dispatched" so your facility's total diverted weight syncs correctly with the global dashboard.</p>
+            </li>
+        </ul>
+    </div>
+{% endblock %}

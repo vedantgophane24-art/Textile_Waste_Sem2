@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Facility Console | EcoTextile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar" style="border-bottom-color: #ffb400;">
+        <div class="nav-brand" style="color: #ffb400;">EcoTextile <span style="color: #fff; font-size: 1rem; font-weight: normal;">| Admin Console</span></div>
+        <div class="nav-links-main">
+            <a href="{{ url_for('main.admin_dashboard') }}">Overview & Metrics</a>
+            <a href="{{ url_for('main.admin_donations') }}">Processing Ledger</a>
+        </div>
+        <div class="nav-links-auth">
+            <span style="color: var(--text-secondary); padding: 0.5rem;">User: {{ current_user.username }}</span>
+            <a href="{{ url_for('main.logout') }}" class="nav-button">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <ul class="flashes">
+            {% for category, message in messages %}
+                <li class="{{ category }}">{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

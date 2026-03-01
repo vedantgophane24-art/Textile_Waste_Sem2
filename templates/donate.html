@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="donate-hero">
+        <h1>Log Your Donation</h1>
+        <p>Thank you for contributing. Every item, big or small, helps us build a circular economy.</p>
+    </div>
+
+    <div class="form-container">
+        <form action="" method="post" novalidate enctype="multipart/form-data">
+            {{ form.hidden_tag() }} 
+
+            <div class="form-group">
+                {{ form.donation_type.label }}
+                {{ form.donation_type(class="form-control") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.ngo_id.label }}
+                {{ form.ngo_id(class="form-control") }}
+            </div>
+
+            <div id="clothes-fields">
+                <div class="form-group">
+                    {{ form.estimated_weight_kg.label }}
+                    <div class="stepper-input">
+                        <button type="button" class="stepper-btn" id="stepper-minus" tabindex="-1">-</button>
+                        {{ form.estimated_weight_kg(class="form-control", placeholder="e.g., 5.0", id="weight_input") }}
+                        <button type="button" class="stepper-btn" id="stepper-plus" tabindex="-1">+</button>
+                    </div>
+                </div>
+                
+                <div class="form-group" style="padding: 20px; border: 2px dashed var(--accent-primary); background: rgba(0, 224, 198, 0.05); border-radius: 8px; margin: 25px 0;">
+                    <h4 style="color: var(--accent-primary); margin-bottom: 10px; margin-top: 0;">AI Fabric Analysis</h4>
+                    {{ form.image.label(text="Upload Textile Images (Select multiple files)") }}<br>
+                    {{ form.image(class="form-control", style="border: none; padding-left: 0; background: transparent;", multiple=True) }}
+                </div>
+            </div>
+
+            <div id="money-fields" style="display: none;">
+                {{ form.amount(value="0") }}
+                {{ form.currency(value="INR") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.description.label }}
+                {{ form.description(class="form-control", rows=3, placeholder="2 pairs of jeans, 3 t-shirts...") }}
+            </div>
+            
+            <div class="form-group" style="margin-top: 25px;">
+                {{ form.submit(class='cta-button', value="PROCESS WITH AI & SUBMIT") }}
+            </div>
+        </form>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    {{ super() }} 
+{% endblock %}

@@ -1,0 +1,9 @@
+Flask
+Flask-Login
+Flask-WTF
+WTForms
+python-dotenv
+supabase
+huggingface-hub
+Werkzeug
+gunicorn

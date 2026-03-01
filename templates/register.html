@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="form-container">
+        <h2>Create System Account</h2>
+        <p style="text-align: center; color: var(--text-secondary); margin-bottom: 20px;">Register for access to the EcoTextile network.</p>
+        
+        <form action="" method="post" novalidate>
+            {{ form.hidden_tag() }}
+            
+            <div class="form-group">
+                {{ form.username.label(text="Username") }}<br>
+                {{ form.username(class="form-control", placeholder="e.g., ecowarrior99", type="text") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.email.label(text="Email Address") }}<br>
+                {{ form.email(class="form-control", placeholder="name@example.com", type="email") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.password.label(text="Password") }}<br>
+                {{ form.password(class="form-control", placeholder="••••••••", type="password") }}
+            </div>
+            
+            <div class="form-group" style="margin-top: 25px;">
+                {{ form.submit(class='cta-button', value="REGISTER SECURELY") }}
+            </div>
+        </form>
+        
+        <p style="margin-top: 20px; text-align: center;">
+            Already have an account? <a href="{{ url_for('main.login') }}" style="font-weight: bold; color: var(--accent-primary);">Sign In Here</a>
+        </p>
+    </div>
+{% endblock %}
