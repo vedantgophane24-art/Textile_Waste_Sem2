@@ -1,0 +1,69 @@
+{% extends "base_admin.html" %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h1>Manage Storefront</h1>
+    <p>List items on the public marketplace.</p>
+</div>
+
+<div class="container" style="max-width: 1000px; margin: 2rem auto;">
+    
+    <div style="background: var(--card-bg); padding: 2rem; border-radius: 8px; border: 1px solid #333; margin-bottom: 3rem; max-width: 600px;">
+        <h3 style="margin-bottom: 1.5rem;">List a New Item</h3>
+        
+        <form method="POST" action="{{ url_for('main.admin_store') }}" enctype="multipart/form-data">
+            {{ form.hidden_tag() }}
+            
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.5rem;">Product Title</label>
+                {{ form.title(style="width: 100%; padding: 0.8rem; background: #1a1a1a; border: 1px solid #333; border-radius: 4px; color: white;", placeholder="e.g. Vintage Denim Jacket") }}
+            </div>
+            
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.5rem;">Description</label>
+                {{ form.description(style="width: 100%; padding: 0.8rem; background: #1a1a1a; border: 1px solid #333; border-radius: 4px; color: white;", rows="3") }}
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem;">Price (INR)</label>
+                {{ form.price_inr(style="width: 100%; padding: 0.8rem; background: #1a1a1a; border: 1px solid #333; border-radius: 4px; color: white;", placeholder="e.g. 500") }}
+            </div>
+
+            <div style="padding: 1rem; background: #1a1a1a; border-radius: 4px; margin-bottom: 1.5rem; border-left: 4px solid {% if is_recycler %}#00e0c6{% else %}var(--accent-primary){% endif %};">
+                {% if is_recycler %}
+                    <label style="display: block; margin-bottom: 0.5rem; color: #00e0c6; font-weight: bold;">Upload Upcycled Product Photo</label>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Since this item was recycled, you must upload a new photo of the final product.</p>
+                    {{ form.image(style="width: 100%; color: white;") }}
+                {% else %}
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--accent-primary); font-weight: bold;">Select Donated Item</label>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Select an item from your current inventory to sell. Only "Received" items are shown.</p>
+                    {{ form.donation_id(style="width: 100%; padding: 0.8rem; background: #000; border: 1px solid #333; border-radius: 4px; color: white;") }}
+                {% endif %}
+            </div>
+
+            {{ form.submit(class="cta-button", style="width: 100%; border: none; cursor: pointer;") }}
+        </form>
+    </div>
+
+    <div>
+        <h3 style="margin-bottom: 1.5rem; border-bottom: 1px solid #333; padding-bottom: 0.5rem;">Your Active Listings</h3>
+        {% if listings %}
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem;">
+                {% for item in listings %}
+                <div style="background: var(--card-bg); border-radius: 8px; overflow: hidden; border: 1px solid #333;">
+                    <img src="{{ item.image_url }}" alt="Product" style="width: 100%; height: 200px; object-fit: cover;">
+                    <div style="padding: 1rem;">
+                        <h4 style="margin: 0 0 0.5rem 0;">{{ item.title }}</h4>
+                        <p style="color: var(--accent-primary); font-weight: bold; margin: 0 0 1rem 0; font-size: 1.2rem;">₹{{ item.price_inr }}</p>
+                        <span style="background: #28a745; color: white; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: bold;">{{ item.status }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p style="color: var(--text-secondary); font-style: italic;">You currently have no active listings on the store.</p>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}
