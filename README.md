@@ -5,7 +5,6 @@
 [![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)]()
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97_Hugging_Face-FFD21E?style=for-the-badge&color=FFD21E)]()
 
-**Live Demo:** [Click Here to View the Platform](<your-live-link-here>)
 
 ## 📌 Project Overview
 EcoTextile is a full-stack, AI-integrated web platform designed to tackle the global textile waste crisis. By leveraging Computer Vision, the application automatically grades donated textiles and intelligently routes them to appropriate stakeholders (NGOs for wearable items, or Industrial Recyclers for raw fabrics). 
