@@ -24,7 +24,7 @@ SUPABASE_KEY = os.getenv("SUPABASE_KEY")
 HUGGING_FACE_TOKEN = os.getenv("HUGGING_FACE_TOKEN")
 
 supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
-hf_client = InferenceClient(model="google/vit-base-patch16-224", token=HF_API_TOKEN, headers={"Content-Type": "image/jpeg"})
+hf_client = InferenceClient(model="google/vit-base-patch16-224", token=HUGGING_FACE_TOKEN, headers={"Content-Type": "image/jpeg"})
 
 # --- 2. AUTHENTICATION SETUP ---
 login_manager = LoginManager(app)
