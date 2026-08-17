@@ -18,9 +18,10 @@ load_dotenv()
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'a_very_secret_key_for_forms_12345'
 
-SUPABASE_URL = os.environ.get("SUPABASE_URL")
-SUPABASE_KEY = os.environ.get("SUPABASE_KEY")
-HF_API_TOKEN = os.environ.get("HF_API_TOKEN")
+
+SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_KEY = os.getenv("SUPABASE_KEY")
+HUGGING_FACE_TOKEN = os.getenv("HUGGING_FACE_TOKEN")
 
 supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
 hf_client = InferenceClient(model="google/vit-base-patch16-224", token=HF_API_TOKEN, headers={"Content-Type": "image/jpeg"})
