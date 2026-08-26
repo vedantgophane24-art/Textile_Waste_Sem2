@@ -40,3 +40,10 @@ Want to run this project locally? Follow these steps:
 ```bash
 git clone [https://github.com/](https://github.com/)<your-username>/<your-repo-name>.git
 cd <your-repo-name>
+
+python -m venv venv
+create .env and put keys (.env is in gitignore)
+venv\Scripts\activate
+pip install -r requirements.txt
+python app.py
+
